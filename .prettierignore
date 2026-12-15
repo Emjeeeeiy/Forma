@@ -1,0 +1,18 @@
+# dependencies / build output
+node_modules
+.next
+out
+build
+
+# generated Supabase types — regenerate with `npm run db:types`, never hand-format
+src/lib/supabase/database.types.ts
+
+# lockfiles & misc
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+supabase/.temp
+# SQL migrations/seed + CLI-owned config (managed via Supabase CLI, not Prettier)
+supabase/migrations
+supabase/seed.sql
+supabase/config.jsonc
