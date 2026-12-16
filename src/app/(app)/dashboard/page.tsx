@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Apple, CalendarDays, ChartLine, Dumbbell } from "lucide-react";
+import { Bell, CalendarDays, ChartLine, Dumbbell, ListChecks, Settings } from "lucide-react";
 
 import { redirect } from "next/navigation";
 
@@ -12,28 +12,40 @@ export const metadata: Metadata = { title: "Dashboard" };
 
 const SECTIONS = [
   {
+    href: "/calendar",
+    icon: CalendarDays,
+    title: "Calendar",
+    description: "Your weekly gym schedule — muscle groups, routines and rest days.",
+  },
+  {
     href: "/workouts",
     icon: Dumbbell,
     title: "Workouts",
-    description: "Your weekly plan, exercise library and session history.",
+    description: "Exercise library and session-by-session training log.",
   },
   {
-    href: "/nutrition",
-    icon: Apple,
-    title: "Nutrition",
-    description: "Meal plans, today's meals and your food log.",
+    href: "/programs",
+    icon: ListChecks,
+    title: "Programs",
+    description: "Structured training programs you create and follow.",
   },
   {
     href: "/progress",
     icon: ChartLine,
     title: "Progress",
-    description: "Weight, volume and nutrition trends over time.",
+    description: "Body weight, measurements, strength and training volume trends.",
   },
   {
-    href: "/profile",
-    icon: CalendarDays,
-    title: "Profile & goals",
-    description: "Body profile, fitness goals and measurements.",
+    href: "/reminders",
+    icon: Bell,
+    title: "Reminders",
+    description: "Upcoming-workout and missed-workout reminders.",
+  },
+  {
+    href: "/settings",
+    icon: Settings,
+    title: "Settings",
+    description: "Body profile, goals, measurements and preferences.",
   },
 ];
 
@@ -86,7 +98,7 @@ export default async function DashboardPage() {
       </section>
 
       <p className="text-sm text-muted">
-        The database schema (profiles, workout plans, sessions, meals) is prepared in{" "}
+        The database schema (profiles, programs, schedules, sessions, reminders) is prepared in{" "}
         <code className="font-mono">supabase/migrations/</code> — link a Supabase project and run
         the migrations to start storing your data. See the README.
       </p>

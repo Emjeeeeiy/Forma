@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Apple,
+  Bell,
+  CalendarDays,
   ChartLine,
   Dumbbell,
   LayoutDashboard,
+  ListChecks,
   LogOut,
-  UserRound,
+  Settings,
   type LucideIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -25,10 +27,12 @@ interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/calendar", label: "Calendar", icon: CalendarDays },
   { href: "/workouts", label: "Workouts", icon: Dumbbell },
-  { href: "/nutrition", label: "Nutrition", icon: Apple },
+  { href: "/programs", label: "Programs", icon: ListChecks },
   { href: "/progress", label: "Progress", icon: ChartLine },
-  { href: "/profile", label: "Profile", icon: UserRound },
+  { href: "/reminders", label: "Reminders", icon: Bell },
+  { href: "/settings", label: "Settings", icon: Settings },
 ];
 
 function NavLink({
@@ -120,7 +124,9 @@ export function AppShell({ userEmail, children, logoutAction }: AppShellProps) {
         className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 backdrop-blur md:hidden"
         aria-label="Primary mobile"
       >
-        <div className="grid grid-cols-5">
+        {/* 7 primary sections: horizontally scrollable on small screens
+            (a 5-item + "More" split is a later UX refinement). */}
+        <div className="flex overflow-x-auto">
           {NAV_ITEMS.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             const Icon = item.icon;
@@ -130,7 +136,7 @@ export function AppShell({ userEmail, children, logoutAction }: AppShellProps) {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium",
+                  "flex min-w-16 flex-1 flex-col items-center gap-1 py-2.5 text-[11px] font-medium",
                   active ? "text-forma" : "text-muted",
                 )}
               >

@@ -23,6 +23,9 @@ create table public.profiles (
   height_cm numeric(5, 1) check (height_cm is null or height_cm > 0),
   date_of_birth date,
   timezone text not null default 'UTC',
+  -- Reminder preferences (Settings). Per-reminder overrides live in reminders.
+  reminders_enabled boolean not null default true,
+  reminder_lead_minutes integer not null default 15 check (reminder_lead_minutes >= 0),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );

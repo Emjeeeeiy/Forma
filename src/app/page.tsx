@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Apple, CalendarDays, ChartLine, ClipboardList, Dumbbell } from "lucide-react";
+import { Bell, CalendarDays, ChartLine, Dumbbell, ListChecks } from "lucide-react";
 
 import { Logo } from "@/components/layout/logo";
 import { Button } from "@/components/ui/button";
@@ -7,30 +7,32 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 
 const FEATURES = [
   {
-    icon: ClipboardList,
-    title: "Your body profile",
+    icon: CalendarDays,
+    title: "Workout calendar",
     description:
-      "Goals, measurements and progress photos — the baseline everything else builds on.",
+      "Assign muscle groups, routines and rest days to each day of your week — your gym schedule, at a glance.",
   },
   {
-    icon: CalendarDays,
-    title: "Weekly schedule",
-    description: "Plan your training week, then log sessions, sets, reps and weights as you go.",
+    icon: ListChecks,
+    title: "Training programs",
+    description: "Build custom programs by goal and level, from Push/Pull/Legs to your own split.",
   },
   {
     icon: Dumbbell,
-    title: "Exercise library",
-    description: "A searchable library of movements with target and secondary muscles.",
-  },
-  {
-    icon: Apple,
-    title: "Meals & nutrition",
-    description: "Plan the day's meals and log what you actually ate against your targets.",
+    title: "Exercise library & tracking",
+    description:
+      "Log every session — sets, reps, weight in kg, rest times — and beat your personal records.",
   },
   {
     icon: ChartLine,
     title: "Progress trends",
-    description: "Weight, volume and calorie trends at a glance — see what's working.",
+    description:
+      "Body weight, measurements, strength and training volume — charted from your real data.",
+  },
+  {
+    icon: Bell,
+    title: "Reminders",
+    description: "Gentle nudges before workouts, on rest days, and when a session is missed.",
   },
 ];
 
@@ -61,8 +63,8 @@ export default function LandingPage() {
             Your fitness, <span className="text-forma">in shape</span>.
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-lg text-muted">
-            Forma brings your body profile, weekly workouts, exercise library and nutrition into one
-            calm, private workspace.
+            FORMA brings your workout calendar, training programs, session tracking and progress
+            into one calm, private workspace.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link href="/register" className="w-full sm:w-auto">
@@ -101,7 +103,7 @@ export default function LandingPage() {
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-sm text-muted sm:flex-row sm:px-6">
           <Logo href="/" />
-          <p>Forma — personal fitness, scheduling &amp; nutrition.</p>
+          <p>FORMA — workouts, programs, progress, reminders.</p>
         </div>
       </footer>
     </div>

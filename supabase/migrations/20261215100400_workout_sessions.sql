@@ -1,6 +1,7 @@
--- Forma migration 4: performed workout sessions, their exercises and sets.
--- Scheduled intent lives in workout_plans/workout_days (migration 3);
--- this migration records what actually happened, when it happened.
+-- Forma migration 5: performed workout sessions, their exercises and sets.
+-- Scheduled intent lives in workout_programs/program_days (migration 3)
+-- and workout_schedules (migration 4); this migration records what
+-- actually happened, and when it happened.
 
 -- ---------------------------------------------------------------------------
 -- workout_sessions
@@ -8,8 +9,9 @@
 create table public.workout_sessions (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references public.profiles (id) on delete cascade,
-  workout_plan_id uuid references public.workout_plans (id) on delete set null,
-  workout_day_id uuid references public.workout_days (id) on delete set null,
+  workout_program_id uuid references public.workout_programs (id) on delete set null,
+  program_day_id uuid references public.program_days (id) on delete set null,
+  workout_schedule_id uuid references public.workout_schedules (id) on delete set null,
   title text,
   scheduled_date date,
   started_at timestamptz,
@@ -34,7 +36,8 @@ create trigger trg_workout_sessions_updated_at
 create index workout_sessions_user_idx on public.workout_sessions (user_id);
 create index workout_sessions_user_date_idx
   on public.workout_sessions (user_id, scheduled_date desc);
-create index workout_sessions_plan_idx on public.workout_sessions (workout_plan_id);
+create index workout_sessions_program_idx on public.workout_sessions (workout_program_id);
+create index workout_sessions_schedule_idx on public.workout_sessions (workout_schedule_id);
 
 alter table public.workout_sessions enable row level security;
 

@@ -39,6 +39,47 @@ insert into public.exercises (user_id, name, description, equipment, difficulty)
   (null, 'Triceps Pushdown', 'Cable isolation movement for the triceps.', 'Cable machine', 'beginner')
 on conflict do nothing;
 
+-- Primary muscle for each seeded exercise.
+update public.exercises e set primary_muscle_group_id = m.id
+from public.muscle_groups m
+where e.user_id is null and e.name = 'Barbell Bench Press' and m.slug = 'chest';
+
+update public.exercises e set primary_muscle_group_id = m.id
+from public.muscle_groups m
+where e.user_id is null and e.name = 'Back Squat' and m.slug = 'quadriceps';
+
+update public.exercises e set primary_muscle_group_id = m.id
+from public.muscle_groups m
+where e.user_id is null and e.name = 'Deadlift' and m.slug = 'glutes';
+
+update public.exercises e set primary_muscle_group_id = m.id
+from public.muscle_groups m
+where e.user_id is null and e.name = 'Overhead Press' and m.slug = 'shoulders';
+
+update public.exercises e set primary_muscle_group_id = m.id
+from public.muscle_groups m
+where e.user_id is null and e.name = 'Bent-Over Row' and m.slug = 'back';
+
+update public.exercises e set primary_muscle_group_id = m.id
+from public.muscle_groups m
+where e.user_id is null and e.name = 'Pull-Up' and m.slug = 'lats';
+
+update public.exercises e set primary_muscle_group_id = m.id
+from public.muscle_groups m
+where e.user_id is null and e.name = 'Romanian Deadlift' and m.slug = 'hamstrings';
+
+update public.exercises e set primary_muscle_group_id = m.id
+from public.muscle_groups m
+where e.user_id is null and e.name = 'Plank' and m.slug = 'core';
+
+update public.exercises e set primary_muscle_group_id = m.id
+from public.muscle_groups m
+where e.user_id is null and e.name = 'Biceps Curl' and m.slug = 'biceps';
+
+update public.exercises e set primary_muscle_group_id = m.id
+from public.muscle_groups m
+where e.user_id is null and e.name = 'Triceps Pushdown' and m.slug = 'triceps';
+
 -- Secondary muscles for the seeded exercises.
 insert into public.exercise_secondary_muscles (exercise_id, muscle_group_id)
 select e.id, m.id
@@ -87,20 +128,4 @@ select e.id, m.id
 from public.exercises e
 join public.muscle_groups m on m.slug = any (array['glutes', 'core'])
 where e.user_id is null and e.name = 'Romanian Deadlift'
-on conflict do nothing;
-
--- ---------------------------------------------------------------------------
--- Global food library (user_id = null). Macros are per serving_size/serving_unit.
--- ---------------------------------------------------------------------------
-insert into public.food_items
-  (user_id, name, brand, serving_size, serving_unit, calories_kcal, protein_g, carbs_g, fat_g)
-values
-  (null, 'Rolled oats', null, 80, 'g', 303, 10.4, 54.4, 5.2),
-  (null, 'Chicken breast', null, 150, 'g', 248, 46.5, 0, 5.4),
-  (null, 'Egg', null, 50, 'g', 78, 6.3, 0.6, 5.3),
-  (null, 'White rice (cooked)', null, 150, 'g', 195, 3.6, 42.3, 0.5),
-  (null, 'Banana', null, 120, 'g', 107, 1.3, 27.4, 0.4),
-  (null, 'Greek yogurt (0%)', null, 170, 'g', 100, 17.3, 6.1, 0.7),
-  (null, 'Olive oil', null, 10, 'ml', 88, 0, 0, 10),
-  (null, 'Whey protein', null, 30, 'g', 120, 24, 3, 2)
 on conflict do nothing;

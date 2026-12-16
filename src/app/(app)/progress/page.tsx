@@ -10,12 +10,12 @@ export default function ProgressPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Progress</h1>
-        <p className="mt-1 text-muted">Weight, training volume and nutrition trends.</p>
+        <p className="mt-1 text-muted">Body weight, measurements, strength and consistency.</p>
       </div>
       <EmptyState
         icon={ChartLine}
-        title="Progress charts are next"
-        description="Once sessions, sets and meal logs exist, this page will chart your weight and measurements, training volume, and calorie/macro trends with Recharts. Recharts is already installed and ready for Client Components."
+        title="Progress charts are next (Phase 4)"
+        description="Once sessions and measurements are logged, this page will chart body weight & measurements, strength progression per exercise, training volume, personal-record improvements, and weekly/monthly workout consistency — always from your actual recorded data. Recharts is already installed."
       />
     </div>
   );

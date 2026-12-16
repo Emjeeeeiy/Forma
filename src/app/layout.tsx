@@ -12,11 +12,11 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Forma — fitness, workouts & nutrition",
+    default: "FORMA — workouts, programs, progress & reminders",
     template: "%s · Forma",
   },
   description:
-    "Forma is your personal fitness hub: body profile, weekly workout scheduling, exercise library, meal planning and progress tracking.",
+    "FORMA is your personal gym planner: weekly workout calendar, custom training programs, session tracking, progress charts and reminders.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -13,7 +13,7 @@ export default function RegisterPage() {
       <Card>
         <CardHeader>
           <CardTitle className="text-2xl">Create your Forma account</CardTitle>
-          <CardDescription>Your workouts, meals and progress — privately yours.</CardDescription>
+          <CardDescription>Your workouts, programs and progress — privately yours.</CardDescription>
         </CardHeader>
         <CardContent>
           <RegisterForm />

@@ -33,6 +33,8 @@ create policy "muscle_groups_select_authenticated" on public.muscle_groups
 create table public.exercises (
   id uuid primary key default gen_random_uuid(),
   user_id uuid references public.profiles (id) on delete cascade,
+  -- The main muscle worked. Additional muscles go in exercise_secondary_muscles.
+  primary_muscle_group_id uuid references public.muscle_groups (id) on delete restrict,
   name text not null,
   description text,
   instructions text,
@@ -54,6 +56,7 @@ create unique index exercises_global_name_key
 create unique index exercises_user_name_key
   on public.exercises (user_id, lower(name)) where user_id is not null;
 create index exercises_user_id_idx on public.exercises (user_id);
+create index exercises_primary_muscle_idx on public.exercises (primary_muscle_group_id);
 
 alter table public.exercises enable row level security;
 
@@ -78,8 +81,8 @@ create policy "exercises_delete_own" on public.exercises
 
 -- ---------------------------------------------------------------------------
 -- exercise_secondary_muscles (join: exercise -> secondary muscle groups)
--- Primary muscle is modelled in the app layer as the first selected group;
--- this table stores the additional groups.
+-- The primary muscle is exercises.primary_muscle_group_id; this table
+-- stores the additional muscles an exercise also works.
 -- ---------------------------------------------------------------------------
 create table public.exercise_secondary_muscles (
   exercise_id uuid not null references public.exercises (id) on delete cascade,

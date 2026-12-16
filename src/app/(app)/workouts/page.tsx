@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CalendarDays } from "lucide-react";
+import { Dumbbell } from "lucide-react";
 
 import { EmptyState } from "@/components/feedback/empty-state";
 
@@ -10,12 +10,12 @@ export default function WorkoutsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Workouts</h1>
-        <p className="mt-1 text-muted">Weekly plans, exercise library and workout sessions.</p>
+        <p className="mt-1 text-muted">Exercise library and session-by-session training log.</p>
       </div>
       <EmptyState
-        icon={CalendarDays}
-        title="Workout planning is next"
-        description="This section will hold your workout plans (muscle_groups, exercises, plans, days), scheduled sessions, and set-by-set logging. The database tables are already prepared in supabase/migrations — connect a Supabase project to start building this feature."
+        icon={Dumbbell}
+        title="Workout tracking is next (Phase 2)"
+        description="This section will hold the exercise library and your logged sessions — exercises with sets, reps, weight in kg, rest times and duration, plus personal records and full history. The exercises, workout_sessions and workout_sets tables are prepared in supabase/migrations."
       />
     </div>
   );

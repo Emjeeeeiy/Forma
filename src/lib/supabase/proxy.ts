@@ -6,7 +6,15 @@ import { getPublicEnv, isSupabaseConfigured } from "@/lib/env";
 import { safeRedirectPath } from "@/lib/auth/redirects";
 
 /** Routes that require a signed-in user (kept in sync with the `(app)` route group). */
-const PROTECTED_PREFIXES = ["/dashboard", "/workouts", "/nutrition", "/progress", "/profile"];
+const PROTECTED_PREFIXES = [
+  "/dashboard",
+  "/calendar",
+  "/workouts",
+  "/programs",
+  "/progress",
+  "/reminders",
+  "/settings",
+];
 
 /** Auth pages a signed-in user should be bounced away from. */
 const AUTH_PAGES = ["/login", "/register"];
