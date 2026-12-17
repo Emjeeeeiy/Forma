@@ -40,16 +40,19 @@ nutrition AI, social features, and coaching/marketplace features.
 
 Overview of the user's fitness activity:
 
-- Today's scheduled workout **[Planned — Phase 3]**
-- Upcoming workouts **[Planned — Phase 3]**
-- Weekly workout completion and total completed workouts **[Planned — Phase 4]**
-- Active workout program **[Planned — Phase 3]**
-- Recent workout activity **[Planned — Phase 2]**
-- Progress overview (latest weight/volume highlights) **[Planned — Phase 4]**
+- Today's scheduled workout **[Exists]** (read from `workout_schedules`; creating schedules arrives Phase 3)
+- Upcoming workouts **[Exists]** (next 14 days from the same expansion)
+- Weekly workout completion and total completed workouts **[Exists]** (KPI strip + consistency chart)
+- Active workout program **[Exists]** (read-only summary; managing programs arrives Phase 3)
+- Recent workout activity **[Exists — Phase 2]**
+- Progress overview (latest weight/volume highlights) **[Exists]** (12-week volume chart, body-weight trend vs goal; full Progress page is Phase 4)
 - Quick action to start a workout **[Exists — Phase 2]** (dashboard button → `/workouts/new`)
 
-Today the dashboard is a signed-in landing shell with section cards
-**[Exists]**; the data widgets arrive with the phases above.
+The dashboard is the summary surface for all sections: KPI strip, today/upcoming schedule,
+active program, volume/consistency/weight charts (Recharts), recent activity and next
+reminders — each fed only by the user's actual recorded data, with an honest empty state
+until the underlying feature ships. Navigation happens via the sidebar/bottom bar; there
+are no shortcut cards (removed in the dashboard redesign).
 
 ### B. Workout calendar & gym planner
 
@@ -138,7 +141,7 @@ Primary navigation (sidebar on desktop; scrollable bottom bar on mobile):
 
 | #   | Page      | Route        | Purpose                                                               | Status                                         |
 | --- | --------- | ------------ | --------------------------------------------------------------------- | ---------------------------------------------- |
-| 1   | Dashboard | `/dashboard` | Today/upcoming workouts, week completion, active program, quick start | Shell **[Exists]**, widgets Phase 2–4          |
+| 1   | Dashboard | `/dashboard` | KPIs, today/upcoming, active program, volume/consistency/weight charts, recent activity, reminders | **Summary surface [Exists]** (widgets populate as Phases 3–5 ship) |
 | 2   | Calendar  | `/calendar`  | Weekly/monthly planner: muscle groups, routines, rest days            | Placeholder page **[Exists]**, feature Phase 3 |
 | 3   | Workouts  | `/workouts`  | Exercise library + session log (sets/reps/kg/rest)                    | **Implemented (Phase 2)**; detail at `/workouts/[id]`, new session at `/workouts/new` |
 | 4   | Programs  | `/programs`  | Create/manage structured training programs                            | Placeholder **[Exists]**, feature Phase 3      |
