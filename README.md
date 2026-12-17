@@ -46,7 +46,7 @@ Overview of the user's fitness activity:
 - Active workout program **[Planned — Phase 3]**
 - Recent workout activity **[Planned — Phase 2]**
 - Progress overview (latest weight/volume highlights) **[Planned — Phase 4]**
-- Quick action to start a workout **[Planned — Phase 2]**
+- Quick action to start a workout **[Exists — Phase 2]** (dashboard button → `/workouts/new`)
 
 Today the dashboard is a signed-in landing shell with section cards
 **[Exists]**; the data widgets arrive with the phases above.
@@ -70,11 +70,11 @@ That example is illustrative only; schedules are fully customizable.
 
 Recording actual gym sessions:
 
-- Exercise selection from the library **[Schema ready — Phase 2]**
-- Sets & reps, weight lifted (kg), rest time between sets **[Schema ready — Phase 2]**
-- Workout duration (started/completed timestamps) and completion status **[Schema ready — Phase 2]**
+- Exercise selection from the library **[Exists — Phase 2]** (global + own exercises, search/filter, create/delete own)
+- Sets & reps, weight lifted (kg), rest time between sets **[Exists — Phase 2]**
+- Workout duration (started/completed timestamps) and completion status **[Exists — Phase 2]**
 - Personal records derived from recorded sets **[Planned — Phase 4]**
-- Full workout history **[Planned — Phase 2]**
+- Full workout history **[Exists — Phase 2]** (session list + per-session detail)
 
 Example record: _Bench Press — 3 sets × 10 reps — 40 kg;
 Incline Dumbbell Press — 3 × 12 — 15 kg; Chest Fly — 3 × 12 — 10 kg;
@@ -140,7 +140,7 @@ Primary navigation (sidebar on desktop; scrollable bottom bar on mobile):
 | --- | --------- | ------------ | --------------------------------------------------------------------- | ---------------------------------------------- |
 | 1   | Dashboard | `/dashboard` | Today/upcoming workouts, week completion, active program, quick start | Shell **[Exists]**, widgets Phase 2–4          |
 | 2   | Calendar  | `/calendar`  | Weekly/monthly planner: muscle groups, routines, rest days            | Placeholder page **[Exists]**, feature Phase 3 |
-| 3   | Workouts  | `/workouts`  | Exercise library + session log (sets/reps/kg/rest)                    | Placeholder **[Exists]**, feature Phase 2      |
+| 3   | Workouts  | `/workouts`  | Exercise library + session log (sets/reps/kg/rest)                    | **Implemented (Phase 2)**; detail at `/workouts/[id]`, new session at `/workouts/new` |
 | 4   | Programs  | `/programs`  | Create/manage structured training programs                            | Placeholder **[Exists]**, feature Phase 3      |
 | 5   | Progress  | `/progress`  | Body & strength charts, PRs, consistency                              | Placeholder **[Exists]**, feature Phase 4      |
 | 6   | Reminders | `/reminders` | Workout/rest/missed reminders & preferences                           | Placeholder **[Exists]**, feature Phase 5      |
@@ -186,7 +186,11 @@ Key architectural decisions:
 ## 5. Database schema & relationships
 
 Implemented as five ordered SQL migrations in `supabase/migrations/`
-(**written, not yet applied** — see Setup). Conventions: `uuid` PKs,
+(**applied to the linked Supabase project and verified 2026-12-17** — all 14
+tables answer on the REST API; `database.types.ts` is generated from that
+schema. The `seed.sql` rows could not be confirmed anonymously because the
+library tables are readable only by `authenticated` users — see Setup).
+Conventions: `uuid` PKs,
 `timestamptz` audit fields (`created_at`/`updated_at` with trigger), FK
 indexes, `gen_random_uuid()` defaults, RLS enabled on every table with
 owner-scoped policies, explicit `authenticated` grants.
@@ -224,8 +228,8 @@ global exercises with primary/secondary muscles, no foods.
 
 | Phase                        | Scope                                                                                                   | Status                                                                                                                                                                             |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1 — Foundation**           | Setup, Supabase integration, Auth, DB schema, responsive layout                                         | **Mostly done** — app/auth/layout/design system built; Supabase project connected & verified; migrations written but **not yet pushed** (needs CLI token + DB password, see Setup) |
-| **2 — Workout Management**   | Exercise library UI, workout creation/logging, sets/reps/kg records, history                            | Next up                                                                                                                                                                            |
+| **1 — Foundation**           | Setup, Supabase integration, Auth, DB schema, responsive layout                                         | **Done** — app/auth/layout/design system built; Supabase project connected; all 5 migrations applied & verified 2026-12-17 (seed rows pending an authenticated check, see Setup) |
+| **2 — Workout Management**   | Exercise library UI, workout creation/logging, sets/reps/kg records, history                            | **Done** — library (search/filter/create/delete own), session logging with sets/reps/kg/rest, history; personal records remain Phase 4                                                  |
 | **3 — Calendar & Programs**  | Weekly/monthly calendar, custom schedules, rest days, programs + templates, reschedule, missed tracking | —                                                                                                                                                                                  |
 | **4 — Progress Tracking**    | Measurements UI, history, strength charts, PRs, consistency/volume visuals                              | —                                                                                                                                                                                  |
 | **5 — Reminders**            | In-app + browser notifications, preferences, missed-workout alerts                                      | —                                                                                                                                                                                  |
@@ -271,11 +275,16 @@ Applied in this update:
 
 - **Docs:** this README rewritten as the FORMA blueprint (overview, requirements, architecture, schema, IA, roadmap, risks); landing/metadata/register copy de-nutritioned.
 - **Navigation:** Nutrition removed; Calendar, Programs, Reminders added as placeholder pages; Profile renamed to **Settings** (`/settings`) since it now also owns reminder preferences; `PROTECTED_PREFIXES` updated.
-- **Schema (in migrations, still unapplied):** `workout_plans/workout_days/workout_day_exercises` → `workout_programs/program_days/program_exercises` (+ goal, experience level, duration, template slug, paused/completed statuses, target weight); new `workout_schedules` + `reminders`; `exercises.primary_muscle_group_id`; reminder preferences on `profiles`; sessions repointed to program/program-day/schedule; seed foods removed, exercise primary muscles seeded.
+- **Schema (in migrations, applied — see §5):** `workout_plans/workout_days/workout_day_exercises` → `workout_programs/program_days/program_exercises` (+ goal, experience level, duration, template slug, paused/completed statuses, target weight); new `workout_schedules` + `reminders`; `exercises.primary_muscle_group_id`; reminder preferences on `profiles`; sessions repointed to program/program-day/schedule; seed foods removed, exercise primary muscles seeded.
 
-Still to do (in roadmap order): apply migrations + regenerate types (§Setup);
-then Phase 2 features. **No feature screens were implemented in this update**
-beyond placeholder pages mirroring the existing pattern.
+Since applied: migrations were pushed to the linked project and verified
+2026-12-17 (all 14 tables respond on the REST API; types regenerated).
+Phase 2 is implemented (§2C): exercise library and workout session logging
+live under `/workouts`. Next in roadmap order is Phase 3 (calendar &
+programs). One confirmation remains open: whether `seed.sql` was run in the
+hosted project — it is invisible to anonymous probes (RLS is
+`authenticated`-only), so check the library UI after signing in, or run the
+seed once in Dashboard → SQL Editor.
 
 ## 10. Technical risks, dependencies & recommendations
 
@@ -299,9 +308,12 @@ beyond placeholder pages mirroring the existing pattern.
   Zod-validated and saved as drafts; never auto-edit schedules/records;
   add rate limiting + generation logging when the phase starts. Install no AI
   SDK until then.
-- **DB not yet applied:** the revised migrations have never run against
-  Postgres. First `db push` is the true validation (FK/policy syntax); fix
-  forward with new migrations afterward, never edit applied ones.
+- **DB migrations are applied — treat them as immutable:** all five run
+  against the linked Postgres (verified 2026-12-17 via REST probes). Never
+  edit an applied migration; fix forward with new migrations. The one
+  unverified piece is `seed.sql` (anonymous probes can't see authenticated-
+  only rows): confirm the global library is populated after sign-in, and run
+  the seed once in the SQL Editor if it is empty.
 - **RLS performance:** nested ownership checks (sets → session → user) need
   the FK indexes already present; re-check with real data volumes in Phase 7.
 - **Dependency posture:** current deps are sufficient through Phase 5
@@ -320,10 +332,19 @@ cp .env.example .env.local   # fill NEXT_PUBLIC_SUPABASE_URL + NEXT_PUBLIC_SUPAB
 npm run dev                  # http://localhost:3000
 ```
 
-The Supabase project is already configured in `.env.local` and connectivity
-was verified (Auth health 200; probe login correctly rejected). Remaining
-one-time database steps (require your Supabase personal access token +
-database password — the CLI is not logged in on this machine):
+The Supabase project is already configured in `.env.local`. Verified
+2026-12-17: Auth health 200, and all 14 tables from the five migrations exist
+on the linked project (REST probes returned 200) — **the migrations are
+applied** and `src/lib/supabase/database.types.ts` matches that schema.
+
+One confirmation remains: whether `seed.sql` (14 muscle groups + 10 global
+exercises) has been run in the hosted project. It cannot be checked
+anonymously because the library tables are readable only by `authenticated`
+users (RLS). Sign in and open `/workouts`: if the global library is empty,
+run `supabase/seed.sql` once in Dashboard → SQL Editor (it is idempotent).
+Users can always create their own exercises in the UI meanwhile.
+
+For a fresh project, the one-time database steps are:
 
 ```bash
 npx supabase link --project-ref <project-ref>
@@ -333,9 +354,8 @@ npm run db:types:remote                    # regenerate src/lib/supabase/databas
 ```
 
 Also add `http://localhost:3000/**` under Dashboard → Authentication → URL
-Configuration. Without migrations applied, auth works but data tables don't
-exist yet; the app degrades gracefully (auth pages show a notice only when
-env vars are missing entirely).
+Configuration. The app degrades gracefully when env vars are missing (auth
+pages show a notice instead of crashing).
 
 ## Scripts
 
@@ -358,9 +378,9 @@ src/
     auth/confirm/route.ts    email/OAuth callback
     auth/update-password/    password-reset landing
     (app)/                   protected (layout verifies claims)
-      dashboard · calendar · workouts · programs · progress · reminders · settings
+      dashboard · calendar · workouts (+ /new, /[id]) · programs · progress · reminders · settings
   proxy.ts                   session refresh + route protection (Next 16)
-  lib/                       supabase clients · env · auth · validations · utils
+  lib/                       supabase clients · env · auth · workouts · validations · utils
   components/                ui/ · layout/ · feedback/ · auth/
 supabase/
   migrations/                5 migrations (see §5)

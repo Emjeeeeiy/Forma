@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Bell, CalendarDays, ChartLine, Dumbbell, ListChecks, Settings } from "lucide-react";
+import { Bell, CalendarDays, ChartLine, Dumbbell, ListChecks, Play, Settings } from "lucide-react";
 
 import { redirect } from "next/navigation";
 
@@ -78,6 +78,16 @@ export default async function DashboardPage() {
         </p>
       </div>
 
+      <div>
+        <Link
+          href="/workouts/new"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-forma px-5 text-base font-semibold text-background transition-colors hover:bg-forma-dark hover:text-white"
+        >
+          <Play className="size-4" aria-hidden />
+          Start a workout
+        </Link>
+      </div>
+
       <section aria-label="Your Forma sections" className="grid gap-4 sm:grid-cols-2">
         {SECTIONS.map((section) => {
           const Icon = section.icon;
@@ -98,9 +108,12 @@ export default async function DashboardPage() {
       </section>
 
       <p className="text-sm text-muted">
-        The database schema (profiles, programs, schedules, sessions, reminders) is prepared in{" "}
-        <code className="font-mono">supabase/migrations/</code> — link a Supabase project and run
-        the migrations to start storing your data. See the README.
+        Your exercise library and workout history live under{" "}
+        <Link href="/workouts" className="font-medium text-forma-light hover:text-forma">
+          Workouts
+        </Link>
+        . Calendar, programs, progress and reminders arrive in the next phases — see the README
+        roadmap.
       </p>
     </div>
   );
