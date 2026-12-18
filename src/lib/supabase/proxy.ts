@@ -8,7 +8,6 @@ import { safeRedirectPath } from "@/lib/auth/redirects";
 /** Routes that require a signed-in user (kept in sync with the `(app)` route group). */
 const PROTECTED_PREFIXES = [
   "/dashboard",
-  "/calendar",
   "/workouts",
   "/programs",
   "/progress",

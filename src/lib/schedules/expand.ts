@@ -91,6 +91,11 @@ export function startOfWeekDateOnly(dateOnly: string): string {
   return addDaysDateOnly(dateOnly, -(isoDayOfWeek(dateOnly) - 1));
 }
 
+/** Sunday of the week containing `dateOnly` (weeks run Sun–Sat, as displayed in the calendar). */
+export function startOfWeekSundayDateOnly(dateOnly: string): string {
+  return addDaysDateOnly(dateOnly, -(isoDayOfWeek(dateOnly) % 7));
+}
+
 /**
  * Expand schedule rules into occurrences within `[rangeStart, rangeEnd]`
  * (inclusive, `YYYY-MM-DD`), sorted by date then schedule id.

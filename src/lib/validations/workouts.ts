@@ -70,6 +70,52 @@ export const completeSessionSchema = z.object({
     .optional(),
 });
 
+const dateOnlySchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Pick a valid date");
+
+const timeOfDaySchema = z
+  .string()
+  .regex(/^\d{2}:\d{2}(:\d{2})?$/, "Pick a valid time")
+  .nullable()
+  .optional();
+
+export const createPlanEntrySchema = z.object({
+  date: dateOnlySchema,
+  title: optionalText(120),
+  muscleGroupId: z.uuid().nullable().optional(),
+  scheduledTime: timeOfDaySchema,
+  isRestDay: z.boolean().optional(),
+});
+
+export const createPlannedSessionSchema = z.object({
+  date: dateOnlySchema,
+  title: optionalText(120),
+});
+
+export const moveOccurrenceSchema = z.object({
+  scheduleId: z.uuid(),
+  fromDate: dateOnlySchema,
+  toDate: dateOnlySchema,
+  recurrenceType: z.enum(["weekly", "once"]),
+  /** Target start time; null = all-day. Always sent by the calendar UI. */
+  scheduledTime: timeOfDaySchema,
+});
+
+export const moveSessionDateSchema = z.object({
+  sessionId: z.uuid(),
+  toDate: dateOnlySchema,
+});
+
+export const toggleOccurrenceSchema = z.object({
+  scheduleId: z.uuid(),
+  date: dateOnlySchema,
+  scheduledTime: timeOfDaySchema,
+  label: optionalText(120),
+  completed: z.boolean(),
+  sessionId: z.uuid().nullable().optional(),
+});
+
+export const deletePlanEntrySchema = z.object({ scheduleId: z.uuid() });
+
 export const sessionIdSchema = z.object({ sessionId: z.uuid() });
 export const sessionExerciseIdSchema = z.object({ sessionExerciseId: z.uuid() });
 export const setIdSchema = z.object({ setId: z.uuid() });
@@ -81,3 +127,8 @@ export type AddSessionExerciseValues = z.infer<typeof addSessionExerciseSchema>;
 export type AddSetValues = z.infer<typeof addSetSchema>;
 export type UpdateSetValues = z.infer<typeof updateSetSchema>;
 export type CompleteSessionValues = z.infer<typeof completeSessionSchema>;
+export type CreatePlanEntryValues = z.infer<typeof createPlanEntrySchema>;
+export type CreatePlannedSessionValues = z.infer<typeof createPlannedSessionSchema>;
+export type MoveOccurrenceValues = z.infer<typeof moveOccurrenceSchema>;
+export type MoveSessionDateValues = z.infer<typeof moveSessionDateSchema>;
+export type ToggleOccurrenceValues = z.infer<typeof toggleOccurrenceSchema>;

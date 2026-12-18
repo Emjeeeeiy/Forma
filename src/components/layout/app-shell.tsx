@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Bell,
-  CalendarDays,
   ChartLine,
   Dumbbell,
   LayoutDashboard,
@@ -27,7 +26,6 @@ interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/calendar", label: "Calendar", icon: CalendarDays },
   { href: "/workouts", label: "Workouts", icon: Dumbbell },
   { href: "/programs", label: "Programs", icon: ListChecks },
   { href: "/progress", label: "Progress", icon: ChartLine },
@@ -124,7 +122,7 @@ export function AppShell({ userEmail, children, logoutAction }: AppShellProps) {
         className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 backdrop-blur md:hidden"
         aria-label="Primary mobile"
       >
-        {/* 7 primary sections: horizontally scrollable on small screens
+        {/* 6 primary sections: horizontally scrollable on small screens
             (a 5-item + "More" split is a later UX refinement). */}
         <div className="flex overflow-x-auto">
           {NAV_ITEMS.map((item) => {

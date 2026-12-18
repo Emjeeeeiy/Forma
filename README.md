@@ -40,7 +40,7 @@ nutrition AI, social features, and coaching/marketplace features.
 
 Overview of the user's fitness activity:
 
-- Today's scheduled workout **[Exists]** (read from `workout_schedules`; creating schedules arrives Phase 3)
+- Today's scheduled workout **[Exists]** (from the `/workouts` week calendar)
 - Upcoming workouts **[Exists]** (next 14 days from the same expansion)
 - Weekly workout completion and total completed workouts **[Exists]** (KPI strip + consistency chart)
 - Active workout program **[Exists]** (read-only summary; managing programs arrives Phase 3)
@@ -61,13 +61,17 @@ program days, or rest days** to specific days — e.g. Monday Chest, Tuesday
 Arms, Wednesday Back, Thursday Shoulders, Friday Legs, Saturday/Sunday Rest.
 That example is illustrative only; schedules are fully customizable.
 
-- Weekly and monthly calendar views **[Planned — Phase 3]**
-- Create/edit schedules; assign muscle groups or specific routines **[Planned — Phase 3]**
-- Recurring weekly schedules with start/end bounds, plus one-off dated entries **[Schema ready]**
-- Rest days **[Schema ready]**
-- Reschedule workouts **[Planned — Phase 3]**
-- Completed vs missed tracking (a scheduled date with no completed session = missed) **[Planned — Phase 3]**
-- Upcoming-workouts list **[Planned — Phase 3]**
+- Weekly calendar view **[Exists]** (Sun–Sat header + workout cards at the top of `/workouts`, with
+  previous/next week navigation; `/calendar` redirects there)
+- Monthly calendar view **[Planned — Phase 3]**
+- Create schedules; assign muscle groups or specific routines **[Exists]** for
+  one-off planned entries (title/muscle/time/rest); recurring-template management
+  and program-day assignment arrive Phase 3 **[Planned]**
+- Recurring weekly schedules with start/end bounds, plus one-off dated entries **[Exists]** (expanded in-app; a weekly occurrence dragged to another day becomes a one-off copy, template unchanged)
+- Rest days **[Exists]**
+- Reschedule workouts **[Exists]** (drag-and-drop between days, plus a "Move to…" menu for touch)
+- Completed vs missed tracking **[Exists]** (checkbox per planned workout — completing creates/links a session; dashboard consistency chart uses the same matching)
+- Upcoming-workouts list **[Exists]** (dashboard, from the same expansion)
 
 ### C. Workout tracking
 
@@ -142,12 +146,11 @@ Primary navigation (sidebar on desktop; scrollable bottom bar on mobile):
 | #   | Page      | Route        | Purpose                                                               | Status                                         |
 | --- | --------- | ------------ | --------------------------------------------------------------------- | ---------------------------------------------- |
 | 1   | Dashboard | `/dashboard` | KPIs, today/upcoming, active program, volume/consistency/weight charts, recent activity, reminders | **Summary surface [Exists]** (widgets populate as Phases 3–5 ship) |
-| 2   | Calendar  | `/calendar`  | Weekly/monthly planner: muscle groups, routines, rest days            | Placeholder page **[Exists]**, feature Phase 3 |
-| 3   | Workouts  | `/workouts`  | Exercise library + session log (sets/reps/kg/rest)                    | **Implemented (Phase 2)**; detail at `/workouts/[id]`, new session at `/workouts/new` |
-| 4   | Programs  | `/programs`  | Create/manage structured training programs                            | Placeholder **[Exists]**, feature Phase 3      |
-| 5   | Progress  | `/progress`  | Body & strength charts, PRs, consistency                              | Placeholder **[Exists]**, feature Phase 4      |
-| 6   | Reminders | `/reminders` | Workout/rest/missed reminders & preferences                           | Placeholder **[Exists]**, feature Phase 5      |
-| 7   | Settings  | `/settings`  | Body profile, goals, measurements, reminder prefs, account            | Shell **[Exists]**, forms Phase 2/4/5          |
+| 2   | Workouts  | `/workouts`  | Week calendar (plan by day, drag to reschedule, check complete) + exercise library + session log | **Implemented**; detail at `/workouts/[id]`, new session at `/workouts/new`; `/calendar` redirects here |
+| 3   | Programs  | `/programs`  | Create/manage structured training programs                            | Placeholder **[Exists]**, feature Phase 3      |
+| 4   | Progress  | `/progress`  | Body & strength charts, PRs, consistency                              | Placeholder **[Exists]**, feature Phase 4      |
+| 5   | Reminders | `/reminders` | Workout/rest/missed reminders & preferences                           | Placeholder **[Exists]**, feature Phase 5      |
+| 6   | Settings  | `/settings`  | Body profile, goals, measurements, reminder prefs, account            | Shell **[Exists]**, forms Phase 2/4/5          |
 
 Public routes: `/` landing, `/login`, `/register`, `/forgot-password`,
 `/auth/confirm` (email callback), `/auth/update-password` (reset landing).

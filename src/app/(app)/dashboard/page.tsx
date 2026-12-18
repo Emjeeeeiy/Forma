@@ -191,8 +191,8 @@ export default async function DashboardPage() {
           <CardContent className="pt-3">
             {!dashboard.hasSchedule ? (
               <WidgetEmpty>
-                No schedule yet — the calendar planner arrives in Phase 3. Meanwhile, workouts you
-                start manually show up in your history below.
+                No schedule yet — plan workouts by day from the week calendar on the Workouts page.
+                Meanwhile, workouts you start manually show up in your history below.
               </WidgetEmpty>
             ) : dashboard.todayOccurrences.length === 0 &&
               dashboard.upcomingOccurrences.length === 0 ? (
@@ -361,7 +361,8 @@ export default async function DashboardPage() {
             ) : (
               <WidgetEmpty>
                 <span className="block text-center">
-                  Consistency needs a schedule — the calendar arrives in Phase 3.
+                  Consistency needs a schedule — plan workouts by day from the Workouts page week
+                  calendar.
                 </span>
               </WidgetEmpty>
             )}

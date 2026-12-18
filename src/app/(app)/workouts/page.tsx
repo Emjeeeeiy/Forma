@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { format } from "date-fns";
-import { Dumbbell, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, Dumbbell, Play } from "lucide-react";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState } from "@/components/feedback/empty-state";
 import { getExercises, getMuscleGroups, getWorkoutSessions } from "@/lib/workouts/queries";
+import { getWeekCalendar } from "@/lib/calendar/queries";
+import {
+  addDaysDateOnly,
+  isDateOnlyString,
+  startOfWeekSundayDateOnly,
+} from "@/lib/schedules/expand";
 import { parseLocalDate } from "@/lib/workouts/stats";
 import type { WorkoutSessionSummary } from "@/lib/workouts/types";
 import { formatNumber } from "@/lib/utils";
 import { ExerciseLibrary } from "./_components/exercise-library";
+import { WeekCalendar } from "./_components/week-calendar";
 
 export const metadata: Metadata = { title: "Workouts" };
 
@@ -43,12 +50,33 @@ function sessionTitle(session: WorkoutSessionSummary): string {
   return session.title?.trim() ? session.title : `Workout — ${sessionDateLabel(session)}`;
 }
 
-export default async function WorkoutsPage() {
-  const [exercises, muscleGroups, sessions] = await Promise.all([
+export default async function WorkoutsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ week?: string | string[] }>;
+}) {
+  const params = await searchParams;
+  const requestedWeek = typeof params.week === "string" ? params.week : undefined;
+  const [exercises, muscleGroups, sessions, calendar] = await Promise.all([
     getExercises(),
     getMuscleGroups(),
     getWorkoutSessions(),
+    getWeekCalendar(
+      requestedWeek && isDateOnlyString(requestedWeek)
+        ? startOfWeekSundayDateOnly(requestedWeek)
+        : undefined,
+    ),
   ]);
+
+  const weekStartDate = parseLocalDate(calendar.weekStart);
+  const weekEndDate = parseLocalDate(calendar.weekEnd);
+  const weekLabel =
+    weekStartDate && weekEndDate
+      ? weekStartDate.getMonth() === weekEndDate.getMonth()
+        ? `${format(weekStartDate, "MMM d")} – ${format(weekEndDate, "d")}`
+        : `${format(weekStartDate, "MMM d")} – ${format(weekEndDate, "MMM d")}`
+      : calendar.weekStart;
+  const isCurrentWeek = calendar.weekStart === startOfWeekSundayDateOnly(calendar.todayStr);
 
   return (
     <div className="space-y-10">
@@ -58,7 +86,8 @@ export default async function WorkoutsPage() {
             Workouts
           </h1>
           <p className="mt-1 text-muted">
-            Exercise library and your logged sessions — sets, reps, weight in kg and rest.
+            Your week at a glance — plan workouts by day, drag to reschedule, check off what you
+            finish. Exercise library and history below.
           </p>
         </div>
         <Link
@@ -69,6 +98,43 @@ export default async function WorkoutsPage() {
           Start workout
         </Link>
       </div>
+
+      <section aria-label="Week calendar" className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-lg font-semibold text-foreground">{weekLabel}</h2>
+          <nav aria-label="Week navigation" className="flex items-center gap-1.5">
+            <Link
+              href={`/workouts?week=${addDaysDateOnly(calendar.weekStart, -7)}`}
+              className="inline-flex h-9 items-center gap-1 rounded-xl border border-border bg-surface-2 px-3 text-sm font-medium text-foreground transition-colors hover:border-forma hover:text-forma-light"
+              aria-label="Previous week"
+            >
+              <ChevronLeft className="size-4" aria-hidden />
+              Prev
+            </Link>
+            {isCurrentWeek ? (
+              <span className="inline-flex h-9 items-center rounded-xl px-3 text-sm font-medium text-muted">
+                This week
+              </span>
+            ) : (
+              <Link
+                href="/workouts"
+                className="inline-flex h-9 items-center rounded-xl border border-border bg-surface-2 px-3 text-sm font-medium text-foreground transition-colors hover:border-forma hover:text-forma-light"
+              >
+                Today
+              </Link>
+            )}
+            <Link
+              href={`/workouts?week=${addDaysDateOnly(calendar.weekStart, 7)}`}
+              className="inline-flex h-9 items-center gap-1 rounded-xl border border-border bg-surface-2 px-3 text-sm font-medium text-foreground transition-colors hover:border-forma hover:text-forma-light"
+              aria-label="Next week"
+            >
+              Next
+              <ChevronRight className="size-4" aria-hidden />
+            </Link>
+          </nav>
+        </div>
+        <WeekCalendar data={calendar} />
+      </section>
 
       <section aria-label="Workout history" className="space-y-4">
         <h2 className="text-lg font-semibold text-foreground">History</h2>

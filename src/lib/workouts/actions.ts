@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
 import { createClient } from "@/lib/supabase/server";
+import { ensureProfile } from "@/lib/auth/server-user";
 import {
   addSessionExerciseSchema,
   addSetSchema,
@@ -37,24 +38,6 @@ export type ActionResult<T = undefined> = { ok: true; data: T } | { ok: false; e
 
 const ok = <T>(data: T): ActionResult<T> => ({ ok: true, data });
 const fail = (error: string): ActionResult<never> => ({ ok: false, error });
-
-type ServerClient = Awaited<ReturnType<typeof createClient>>;
-
-/**
- * Guarantee the caller's `profiles` row exists (id = auth user id).
- *
- * The `on_auth_user_created` trigger creates profiles for new sign-ups, but
- * accounts registered *before* that migration was applied have no profile
- * row — and every user-owned insert (`exercises`, `workout_sessions`, …)
- * carries `user_id -> profiles(id)`, so those inserts fail FK checks.
- * Upserting with `ignoreDuplicates` self-heals such accounts on their next
- * mutation. RLS (`profiles_insert_own`) permits inserting only your own row.
- */
-async function ensureProfile(supabase: ServerClient, userId: string): Promise<void> {
-  await supabase
-    .from("profiles")
-    .upsert({ id: userId }, { onConflict: "id", ignoreDuplicates: true });
-}
 
 async function requireUserId(): Promise<string | null> {
   const supabase = await createClient();

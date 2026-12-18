@@ -5,6 +5,7 @@ import {
   expandSchedules,
   isoDayOfWeek,
   startOfWeekDateOnly,
+  startOfWeekSundayDateOnly,
   type ScheduleRule,
 } from "./expand";
 
@@ -43,6 +44,12 @@ describe("date-only helpers", () => {
     expect(startOfWeekDateOnly("2026-12-17")).toBe("2026-12-14"); // Thu -> Mon
     expect(startOfWeekDateOnly("2026-12-20")).toBe("2026-12-14"); // Sun -> Mon
     expect(startOfWeekDateOnly("2026-12-14")).toBe("2026-12-14"); // Mon stays
+  });
+
+  it("finds the Sunday of a week (calendar display weeks run Sun–Sat)", () => {
+    expect(startOfWeekSundayDateOnly("2026-12-17")).toBe("2026-12-13"); // Thu -> Sun
+    expect(startOfWeekSundayDateOnly("2026-12-20")).toBe("2026-12-20"); // Sun stays
+    expect(startOfWeekSundayDateOnly("2026-12-19")).toBe("2026-12-13"); // Sat -> Sun
   });
 });
 
